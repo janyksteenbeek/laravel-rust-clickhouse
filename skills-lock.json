@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "chdb-datastore": {
+      "computedHash": "2063eea3c9749b2270bb7b3cf90f4e300c3112bee1e8d6f86dcbc8e9e333f4aa",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:f3ee52e56850589762fd64e0a34887ad2c50c67c8012cd82dd362c75dd13db84"
+    },
+    "chdb-sql": {
+      "computedHash": "19bec254df93c089ac3114d32566c9422abb99d2b660930350ed44536a0e5e43",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:cc6d740a409642fbd3ae2ef4de1a744a542445f05b27e7626f32be5a667d88db"
+    },
+    "clickhouse": {
+      "computedHash": "5bdcae51803112e0af809134fe51a12399e11cfd7e5ce246e4f29f32d2328113",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:7fd347e5acb6f8e4f95c2179effd090d92b457375235c4e60bd1286c8b76fc71"
+    },
+    "clickhouse-architecture-advisor": {
+      "computedHash": "f2bd13f9792590894cf126875db23775e92da3514799baad84abe9a91002105d",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:680a9e74338d73a46968ffd63a5ce79d2fa1f6cc1af08ed209cd233972a1b8a0"
+    },
+    "clickhouse-best-practices": {
+      "computedHash": "9f89e345eca543aa85077b886f84bdc4c984fead28673a48319e354e29d9dacd",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:f26324d3c3c052b45370ba9aafb40fa31fa849ab61be12a4ddccedc65e1cac7a"
+    },
+    "clickhouse-js-node-troubleshooting": {
+      "computedHash": "f0bc141ebe6ed7660815460135db01a1e68ff22780194c46260de73f805e1eda",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:c43040ccbde1748485dff38601b0b03f253138f992a6fae75045c5339f6b34aa"
+    },
+    "clickstack-otel-collector": {
+      "computedHash": "62f704ee5f7494a220a148ba520496bab8847f4a001ac8442529e34cb0223317",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:dcf0d37209891d90f4a08812b9de353719a144d52492784a5c68962190076e58"
+    },
+    "infra-clickhouse": {
+      "computedHash": "764bcb680fed75cf10244eae679a9fb408ff82edcf9b7126c6f220ab881ba864",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:069b63f4f24934db0815041f6c1ec852ca10a382025dbcd3f54a9b8239f28e78"
+    },
+    "infra-postgres": {
+      "computedHash": "ba7547ea50872cf9a3f309bda83898161c2aa95c4932a9cf88679a6ecdf7158d",
+      "source": "clickhouse.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://clickhouse.com",
+      "wellKnownDigest": "sha256:0cc3d92c66ebf76fda369533932488e6387e7e9d3454d1a819eb1b9e2a7e45a4"
+    }
+  },
+  "version": 2
+}

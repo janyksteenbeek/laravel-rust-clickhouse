@@ -1,0 +1,83 @@
+[workspace]
+members = [".", "macros", "examples/ledger"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/janyksteenbeek/laravel-rust-clickhouse"
+
+[workspace.dependencies]
+# Laravel for Rust publishes breaking changes in minor versions until 1.0 and promises that patch
+# releases never do, so the requirement is the 0.2 line and `Cargo.lock` pins the exact release
+# this crate was built and tested against (0.2.0).
+laravel-rust = { version = "0.2.0", default-features = false }
+# The official ClickHouse client. Its transport types (`hyper-util`) are part of how this crate
+# builds its HTTP pool, so the client is pinned exactly.
+clickhouse = { version = "=0.15.3", default-features = false }
+
+[package]
+name = "laravel-rust-clickhouse"
+description = "ClickHouse for Laravel Rust: named connections, typed reads and streams, bounded bulk inserts, and versioned SQL migrations on the official ClickHouse client."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["laravel", "clickhouse", "database", "analytics", "olap"]
+categories = ["database", "web-programming"]
+include = ["src/**", "Cargo.toml", "README.md", "LICENSE"]
+
+[features]
+default = ["lz4"]
+## LZ4 compression of requests and responses.
+lz4 = ["clickhouse/lz4"]
+## Zstandard compression of requests and responses.
+zstd = ["clickhouse/zstd"]
+## `time` types in rows, through `clickhouse::serde::time`.
+time = ["clickhouse/time"]
+## `chrono` types in rows, through `clickhouse::serde::chrono`.
+chrono = ["clickhouse/chrono"]
+## Verify TLS certificates against the operating system's trust store instead of the bundled
+## Mozilla roots.
+native-roots = ["dep:rustls-native-certs"]
+
+[dependencies]
+laravel-rust.workspace = true
+laravel-rust-clickhouse-macros = { version = "0.1.0", path = "macros" }
+clickhouse = { workspace = true, features = ["futures03", "uuid"] }
+
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "ring", "tls12"] }
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-native-certs = { version = "0.8", optional = true }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
+tracing = "0.1"
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+webpki-roots = "1"
+
+[dev-dependencies]
+clickhouse = { workspace = true, features = ["inserter", "lz4", "uuid"] }
+criterion = { version = "0.8", features = ["async_tokio"] }
+laravel-rust = { workspace = true }
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["fmt"] }
+
+[[bench]]
+name = "adapter_vs_raw"
+harness = false
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.bench]
+debug = false

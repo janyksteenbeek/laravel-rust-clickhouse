@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch or pull request replaces the run in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  lint:
+    name: Format, Clippy and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+      - name: Docs
+        run: cargo doc --workspace --no-deps --all-features --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+
+  msrv:
+    name: Minimum supported Rust (1.99)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      # Keep this in step with `rust-version` in Cargo.toml.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99"
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Check
+        run: cargo check --workspace --all-targets --all-features --locked
+
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default features
+            args: --workspace
+          - name: all features
+            args: --workspace --all-features
+          # Only the library: the example turns the default features back on.
+          - name: no default features
+            args: --package laravel-rust-clickhouse --no-default-features
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.name }}
+
+      # The tests run against the server pinned in docker-compose.yml, over HTTP and HTTPS.
+      - name: Generate the TLS test certificates
+        run: bash scripts/gen-test-certs.sh
+
+      - name: Start ClickHouse
+        run: docker compose up -d --wait
+
+      - name: Test
+        run: cargo test --locked ${{ matrix.args }}
+
+      - name: Run the example
+        if: matrix.name == 'default features'
+        working-directory: examples/ledger
+        run: |
+          cp .env.example .env
+          cargo run --locked -- clickhouse:migrate --create-database
+          cargo run --locked -- clickhouse:migrate:status
+          cargo run --locked -- ledger:demo
+
+      - name: ClickHouse logs
+        if: failure()
+        run: docker compose logs --no-color --tail 200

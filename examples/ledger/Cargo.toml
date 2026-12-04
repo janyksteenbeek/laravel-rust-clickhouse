@@ -1,0 +1,22 @@
+[package]
+name = "ledger-example"
+description = "A minimal Laravel Rust application that uses laravel-rust-clickhouse."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+# Laravel imports the application under this name.
+[lib]
+name = "app"
+
+[[bin]]
+name = "ledger"
+path = "src/main.rs"
+
+[dependencies]
+laravel-rust.workspace = true
+laravel-rust-clickhouse = { path = "../.." }
+serde = { version = "1", features = ["derive"] }
+uuid = { version = "1", features = ["v4"] }

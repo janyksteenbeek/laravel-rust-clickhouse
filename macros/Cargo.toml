@@ -1,0 +1,11 @@
+[package]
+name = "laravel-rust-clickhouse-macros"
+description = "The `migrations!` macro of laravel-rust-clickhouse, which embeds a directory of SQL migrations."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+proc-macro = true

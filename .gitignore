@@ -1,0 +1,4 @@
+/target
+/docker/clickhouse/certs/
+.env
+.DS_Store

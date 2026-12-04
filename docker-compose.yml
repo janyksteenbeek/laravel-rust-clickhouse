@@ -1,0 +1,27 @@
+# The ClickHouse instance the integration tests, the benchmarks and the example run against.
+#
+# The image is pinned by version and by digest, so every run uses the same server build.
+# Start it with `scripts/gen-test-certs.sh && docker compose up -d --wait`.
+services:
+  clickhouse:
+    image: clickhouse/clickhouse-server:26.8.55.16@sha256:b183a9a48a572846da889d789c63645de57a3ee78b3bc2df72c723a42e2d3227
+    ports:
+      - "127.0.0.1:${CLICKHOUSE_HTTP_PORT:-8123}:8123"
+      - "127.0.0.1:${CLICKHOUSE_HTTPS_PORT:-8443}:8443"
+    environment:
+      # The `default` user has no password and can manage users, which the tenant tests need.
+      # The ports above are bound to the loopback interface only.
+      CLICKHOUSE_SKIP_USER_SETUP: "1"
+    volumes:
+      - ./docker/clickhouse/config.d/test.xml:/etc/clickhouse-server/config.d/test.xml:ro
+      - ./docker/clickhouse/users.d/test.xml:/etc/clickhouse-server/users.d/test.xml:ro
+      - ./docker/clickhouse/certs:/etc/clickhouse-server/certs:ro
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
